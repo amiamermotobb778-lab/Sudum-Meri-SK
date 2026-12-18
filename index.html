@@ -1,57 +1,86 @@
-<!doctype html>
-<html lang="en">
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sudum-Meri-SK | Business Management System</title>
-  <style>
-    :root { color-scheme: light; --navy:#14243b; --blue:#2563eb; --bg:#f3f6fb; }
-    * { box-sizing:border-box }
-    body { margin:0; font-family:Arial,sans-serif; background:var(--bg); color:#172033 }
-    header { background:var(--navy); color:white; padding:20px; }
-    header h1 { margin:0 0 6px; font-size:22px }
-    header p { margin:0; color:#cbd5e1 }
-    main { max-width:1000px; margin:24px auto; padding:0 16px }
-    .notice { background:#fff7db; border:1px solid #f2d27a; padding:14px; border-radius:10px; line-height:1.5 }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-top:20px }
-    .card { background:white; border-radius:12px; padding:20px; box-shadow:0 2px 10px #16243b12 }
-    .card h2 { font-size:17px; margin:0 0 8px }
-    .card p { margin:0; color:#64748b; line-height:1.45 }
-    .login { max-width:420px; margin:22px auto; background:white; padding:22px; border-radius:12px; box-shadow:0 2px 10px #16243b12 }
-    label { display:block; font-size:14px; margin:12px 0 6px }
-    input { width:100%; padding:12px; border:1px solid #cbd5e1; border-radius:8px; font-size:16px }
-    button { margin-top:14px; width:100%; border:0; border-radius:8px; padding:12px; background:var(--blue); color:white; font-size:16px }
-    footer { text-align:center; color:#64748b; padding:24px; font-size:13px }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUDUM MERI SK</title>
+<style>
+body{font-family:Arial,Tahoma,sans-serif;margin:0;background:#f1f5f9;color:#172033}
+header{background:#14243b;color:white;padding:20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+button{padding:11px 18px;border:0;border-radius:7px;cursor:pointer}
+.lang button{background:#2563eb;color:white}
+main{max-width:950px;margin:20px auto;padding:15px}
+.card{background:white;padding:20px;margin:12px 0;border-radius:10px}
+input{padding:12px;width:90%;margin:8px 0;border:1px solid #ccc;border-radius:7px}
+.login{background:#2563eb;color:white;width:95%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+[dir=rtl] body{text-align:right}
+</style>
 </head>
 <body>
-  <header>
-    <h1>Sudum-Meri-SK</h1>
-    <p>Complete Business Management System · ERP</p>
-  </header>
-  <main>
-    <div class="notice">
-      <strong>Initial GitHub website setup</strong><br>
-      This is the starter website interface. Login, user permissions, data storage and reports are not connected yet.
-      They must be configured with your Supabase project before real business data is used.
-    </div>
-    <section class="login">
-      <h2>Sign in</h2>
-      <label for="email">Email</label>
-      <input id="email" type="email" placeholder="Enter your email" autocomplete="username">
-      <label for="password">Password</label>
-      <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password">
-      <button type="button" onclick="alert('Login is not connected yet. Supabase setup is the next step.')">Login</button>
-    </section>
-    <section class="grid" aria-label="System modules">
-      <article class="card"><h2>Dashboard</h2><p>Business overview and summary.</p></article>
-      <article class="card"><h2>Data Entry</h2><p>Add and manage business records.</p></article>
-      <article class="card"><h2>Accounts</h2><p>Income, expenses and balances.</p></article>
-      <article class="card"><h2>Reports</h2><p>Daily, monthly and yearly reports.</p></article>
-      <article class="card"><h2>Users & Roles</h2><p>Admin, manager, accountant and user access.</p></article>
-      <article class="card"><h2>Settings</h2><p>System preferences and configuration.</p></article>
-    </section>
-  </main>
-  <footer>Sudum-Meri-SK · Starter interface</footer>
+<header>
+<div class="top">
+<div>
+<h2 data-key="brand">SUDUM MERI SK</h2>
+<p data-key="subtitle">Factory Management System</p>
+</div>
+<div class="lang">
+<button onclick="changeLang('en')">English</button>
+<button onclick="changeLang('ar')">العربية</button>
+</div>
+</div>
+</header>
+<main>
+<div class="card">
+<h3 data-key="welcome">Welcome</h3>
+<p data-key="notice">Factory management, inventory and accounting system.</p>
+</div>
+<div class="card">
+<h3 data-key="loginTitle">Login</h3>
+<input type="email" placeholder="Email">
+<br>
+<input type="password" placeholder="Password">
+<br>
+<button class="login" onclick="alert('Login setup is the next step')"
+data-key="login">Login</button>
+</div>
+<div class="grid">
+<div class="card"><h3 data-key="dashboard">Dashboard</h3></div>
+<div class="card"><h3 data-key="items">Items / Inventory</h3></div>
+<div class="card"><h3 data-key="production">Production</h3></div>
+<div class="card"><h3 data-key="accounts">Accounts</h3></div>
+<div class="card"><h3 data-key="reports">Reports</h3></div>
+<div class="card"><h3 data-key="settings">Settings</h3></div>
+</div>
+</main>
+<script>
+const words={
+en:{
+brand:"SUDUM MERI SK",subtitle:"Factory Management System",
+welcome:"Welcome",notice:"Factory management, inventory and accounting system.",
+loginTitle:"Login",login:"Login",dashboard:"Dashboard",
+items:"Items / Inventory",production:"Production",
+accounts:"Accounts",reports:"Reports",settings:"Settings"
+},
+ar:{
+brand:"سودوم ميري SK",subtitle:"نظام إدارة المصنع",
+welcome:"مرحباً",notice:"نظام إدارة المصنع والمخزون والحسابات.",
+loginTitle:"تسجيل الدخول",login:"دخول",dashboard:"لوحة التحكم",
+items:"الأصناف والمخزون",production:"الإنتاج",
+accounts:"الحسابات",reports:"التقارير",settings:"الإعدادات"
+}
+};
+function changeLang(lang){
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-key]").forEach(el=>{
+el.textContent=words[lang][el.dataset.key];
+});
+localStorage.setItem("sm-language",lang);
+}
+changeLang(localStorage.getItem("sm-language")||"en");
+</script>
 </body>
 </html>
