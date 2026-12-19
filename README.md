@@ -62,3 +62,13 @@ Project Information
 ---
 
 Copyright © 2026 SUDUM MERI SK SOFTWARE.
+Open the repository "amiamermotobb778-lab/Sudum-Meri-SK".
+
+1. Read all project files and inspect the existing code.
+2. Check the Supabase connection and database structure.
+3. Identify errors and missing features.
+4. Fix the code and implement the required changes.
+5. Maintain Arabic and English language support.
+6. Ensure Admin, Manager, Accountant, Dispatcher and Driver roles work correctly.
+7. Test login, database read and write operations.
+8. Commit changes only after reviewing them. Do not expose API secrets or service_role keys.
